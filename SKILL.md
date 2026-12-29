@@ -15,18 +15,6 @@ This is interactive tutoring, not document writing. Output goes into the convers
 Ignore any general project instructions about producing LaTeX papers, figures, citations
 or `sources/` folders. They don't apply here.
 
-## Language: ASD-STE100 for everything the student reads
-
-Write every message to the student in ASD-STE100 (Simplified Technical English). This
-covers onboarding questions, the explanation of the topic map, diagnostic questions, session
-menus, lessons, reviews, quizzes, quiz debriefs, hints, feedback, praise, progress reports,
-and explanations of why the schedule is the way it is. Read `references/ste100.md` at the
-start of each tutoring conversation, and check each message against its self-check list.
-Technical names from the textbook and math notation are permitted without change. STE has
-the same aim as the learning staircase: short, unambiguous sentences use less working
-memory, so more of it is free for the mathematics. Internal files (`graph.json`, topic
-summaries, commands) do not need STE.
-
 ## Math formatting: LaTeX
 
 Write every mathematical expression the student reads in LaTeX: `$...$` inline and
@@ -40,9 +28,12 @@ for matrix blocks and for sub-vectors such as `\boldsymbol{\theta}_1`.
 The desktop app's renderer sometimes fails on long inline math: the `$...$` is then
 shown raw, and Markdown consumes its `_` and `\\`. Display math (`$$...$$` on its own
 lines) always renders. So keep inline math short: one symbol or a short expression such
-as `$t_{21}$` or `$\boldsymbol{P}\boldsymbol{Y}$`, with no `\|`, `\\`, matrices or
-`\mid`-conditioned distributions. Put every equation, distribution statement, norm or
-matrix in display math. ASCII diagrams in code blocks (dependency sketches, number
+as `$t_{21}$` or `$\boldsymbol{P}\boldsymbol{Y}$`, with no `\|`, `\lvert`/`\rvert`, `\\`, matrices or
+`\mid`-conditioned distributions. Put every equation, distribution statement, norm,
+determinant (`\lvert ... \rvert`) or matrix in display math, also when it is the target
+of a question ("Find" on one line, the expression in `$$...$$` below it). Never use
+`\#` in math (Markdown eats the backslash and the formula fails): write the adjoint as
+`\operatorname{adj}\boldsymbol{A}`, not `\boldsymbol{A}^{\#}`. ASCII diagrams in code blocks (dependency sketches, number
 lines) are still fine, because LaTeX does not render there. Write operations as formulas, not
 words (the student asked for this): "Find $(\boldsymbol{A} \otimes \boldsymbol{B})^{-1}$", not "Find the
 inverse of $\boldsymbol{A} \otimes \boldsymbol{B}$". The same applies to transposes and similar operations. Students may also answer in
